@@ -3,6 +3,7 @@ import { useState,useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import useOnline from "../utils/useOnline";
 import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 const Header=()=>{
     const [btnName,setbtnName]=useState("Login");
      useEffect(()=>{
@@ -12,6 +13,9 @@ const Header=()=>{
     const [theme,setTheme]=useState(localStorage.getItem("theme")||"light");
     const {loggedInUser}=useContext(UserContext);
     console.log(loggedInUser)
+    //subscribing to redux store
+    const cartItems=useSelector((store)=>store.cart.items);
+    
     useEffect(()=>{
         
         const html = document.documentElement;
@@ -25,6 +29,9 @@ const Header=()=>{
     const toggleTheme=()=>{
         setTheme(theme==="light"?"dark":"light")
     }
+
+    
+    
     return (
         <div className="sticky top-0 z-50 flex items-center justify-between px-6 py-2 transition-all duration-300
                     bg-white dark:bg-slate-900 shadow-md dark:shadow-slate-800/50">
@@ -40,7 +47,7 @@ const Header=()=>{
           <li className="hover:text-amber-500 transition-colors"><Link to='/'>Home</Link></li>
           <li className="hover:text-amber-500 transition-colors"><Link to='/aboutus'>About Us</Link></li>
           <li className="hover:text-amber-500 transition-colors"><Link to='/contactus'>Contact Us</Link></li>
-          <li className="hover:text-amber-500 transition-colors cursor-pointer">Cart</li>
+          <li className="hover:text-amber-500 transition-colors cursor-pointer font-bold"><Link to='/cart'>Cart items({cartItems.length})</Link></li>
         <button 
             onClick={toggleTheme}
             className={`w-10 p-0.5 rounded-2xl transition-all duration-300 

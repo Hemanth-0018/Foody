@@ -6,6 +6,9 @@ import { createBrowserRouter,RouterProvider,Outlet } from "react-router-dom";
 import ContactUs from "./components/ContactUs.js";
 import RestaurantMenu from "./components/RestaurantMenu.js";
 import UserContext from "./utils/UserContext.js";
+import { Provider } from "react-redux";
+import appStore from "./redux/appStore.js";
+import Cart from "./components/Cart.js";
 // import {useContext} from react;
 // const RestaurantCard=(props)=>{
 
@@ -21,12 +24,14 @@ const AppLayoutComponent=()=>{
         setUserName(data.name);
     },[])
     return (
+        <Provider store={appStore}>
         <UserContext.Provider value={{loggedInUser:userName,setUserName}}>
             <div className=" dark:bg-slate-700">
                 <Header/>
                 <Outlet/>
             </div>
         </UserContext.Provider>
+        </Provider>
         
     )
 }
@@ -52,6 +57,9 @@ const CreatingRoute=createBrowserRouter(
                 {
                     path:'/restaurant/:resId',
                     element:<RestaurantMenu/>
+                },{
+                    path:'/cart',
+                    element:<Cart/>
                 }
             ]
         }

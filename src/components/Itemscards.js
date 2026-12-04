@@ -1,11 +1,17 @@
+import { useDispatch } from "react-redux";
 import { CON_URL } from "../utils/contants";
+import {addItem} from "../redux/cartSlice";
+const ItemList = ({ items }) => { 
+    const dispatch=useDispatch();
+    const handleAddItem=(item)=>{
+        dispatch(addItem(item));
+    }
 
-const ItemList = ({ items }) => {
     return (
         <div>
             {items.map((item) => (
                 <div 
-                    key={item.card.info.id} 
+                    key={item?.card?.info?.id} 
                     className="p-4 m-2 border-gray-200 border-b-2 text-left flex justify-between items-center group transition-all hover:bg-gray-50"
                 >
                     {/* Info Section */}
@@ -33,8 +39,8 @@ const ItemList = ({ items }) => {
                         )}
                         
                         <div className="absolute -bottom-2 left-1/2 -translate-x-1/2">
-                            <button className="py-1.5 px-6 rounded-lg bg-white text-green-600 border border-gray-200 shadow-md text-xs font-black uppercase tracking-wider hover:bg-gray-50 active:scale-95 transition-all">
-                                Add
+                            <button className="py-1.5 px-6 rounded-lg bg-white text-green-600 border border-gray-200 shadow-md text-xs font-black uppercase tracking-wider hover:bg-gray-50 active:scale-95 transition-all" onClick={()=>handleAddItem(item)}>
+                                Add +
                             </button>
                         </div>
                     </div>
