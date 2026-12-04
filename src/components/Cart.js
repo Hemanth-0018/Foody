@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import CartList from ".CartList";
+import CartList from "./CartList";
 import store from "../redux/appStore";
 import { clearItem } from "../redux/cartSlice";
 const Cart =()=>{
